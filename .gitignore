@@ -30,6 +30,7 @@ FrontEnd/NUL
 FrontEnd/analyze_output*.txt
 FrontEnd/final_*.txt
 FrontEnd/issues*.txt
+FrontEnd/issues*.json
 FrontEnd/new_*.txt
 FrontEnd/build_log.txt
 FrontEnd/stitch_reference.png
