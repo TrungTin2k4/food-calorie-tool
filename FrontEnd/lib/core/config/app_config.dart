@@ -1,0 +1,24 @@
+class AppConfig {
+  static const String apiBaseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'http://10.0.2.2:3000',
+  );
+
+  static Uri apiUri(String path) {
+    final normalizedBase = apiBaseUrl.endsWith('/')
+        ? apiBaseUrl.substring(0, apiBaseUrl.length - 1)
+        : apiBaseUrl;
+    final normalizedPath = path.startsWith('/') ? path : '/$path';
+
+    return Uri.parse('$normalizedBase$normalizedPath');
+  }
+
+  static String apiAssetUrl(String path) {
+    final normalizedBase = apiBaseUrl.endsWith('/')
+        ? apiBaseUrl.substring(0, apiBaseUrl.length - 1)
+        : apiBaseUrl;
+    final normalizedPath = path.startsWith('/') ? path : '/$path';
+
+    return '$normalizedBase$normalizedPath';
+  }
+}

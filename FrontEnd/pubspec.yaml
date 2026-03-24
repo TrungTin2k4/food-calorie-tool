@@ -1,0 +1,39 @@
+name: doancn
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0' # Sử dụng dải phiên bản phổ biến hơn
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Icons
+  cupertino_icons: ^1.0.8
+  intl: ^0.19.0
+  provider: ^6.1.5+1
+  go_router: ^14.8.1
+
+  # Chức năng chính của ứng dụng
+  http: ^1.2.1                   # Cho việc gọi API, phiên bản này ổn định
+  shared_preferences: ^2.5.4     # Cho việc lưu dữ liệu đơn giản, nên dùng bản mới hơn
+  youtube_player_iframe: ^5.1.2  # Cho việc phát video Youtube
+  google_fonts: ^8.0.2
+  flutter_local_notifications: ^17.2.4
+  flutter_timezone: ^4.1.0
+  timezone: ^0.9.4
+
+  # video_player: ^2.3.0 # Xóa dòng này vì không được sử dụng trong code
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0 # Nâng cấp lints lên phiên bản mới hơn một chút
+
+flutter:
+  uses-material-design: true

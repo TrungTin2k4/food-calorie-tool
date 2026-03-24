@@ -1,0 +1,77 @@
+name: FrontEnd Checks
+
+on:
+  push:
+    paths:
+      - 'FrontEnd/**'
+      - '.github/workflows/frontend-checks.yml'
+  pull_request:
+    paths:
+      - 'FrontEnd/**'
+      - '.github/workflows/frontend-checks.yml'
+  workflow_dispatch:
+
+jobs:
+  frontend-checks:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: FrontEnd
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze Flutter project
+        run: flutter analyze
+
+      - name: Run Flutter widget tests when available
+        run: |
+          if [ -d test ]; then
+            flutter test
+          else
+            echo "No Flutter widget test directory found; skipping tests."
+          fi
+
+  frontend-integration-tests:
+    runs-on: windows-latest
+    needs: frontend-checks
+
+    defaults:
+      run:
+        working-directory: FrontEnd
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Enable Windows desktop support
+        run: flutter config --enable-windows-desktop
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Run Flutter integration tests when available
+        shell: pwsh
+        run: |
+          if (Test-Path integration_test) {
+            flutter test integration_test -d windows
+          } else {
+            Write-Host "No Flutter integration_test directory found; skipping integration tests."
+          }

@@ -1,0 +1,77 @@
+name: Release Builds
+
+on:
+  push:
+    paths:
+      - 'BackEnd/**'
+      - 'FrontEnd/**'
+      - 'docker-compose.yml'
+      - '.github/workflows/release-builds.yml'
+  pull_request:
+    paths:
+      - 'BackEnd/**'
+      - 'FrontEnd/**'
+      - 'docker-compose.yml'
+      - '.github/workflows/release-builds.yml'
+  workflow_dispatch:
+
+jobs:
+  backend-container-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Validate docker compose file
+        run: docker compose config
+
+      - name: Build backend container image
+        run: docker build -t food-calorie-tool-backend ./BackEnd
+
+  frontend-release-build:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: FrontEnd
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Android debug APK
+        run: flutter build apk --debug
+
+      - name: Build Web release bundle
+        run: flutter build web --release
+
+      - name: Upload Android APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-apk-debug
+          path: FrontEnd/build/app/outputs/flutter-apk/app-debug.apk
+
+      - name: Upload Web build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-web-release
+          path: FrontEnd/build/web

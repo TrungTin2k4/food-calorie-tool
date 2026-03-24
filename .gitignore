@@ -1,0 +1,50 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+
+# Environment / secrets
+**/.env
+**/.env.local
+**/.env.*.local
+
+# Node.js
+BackEnd/node_modules/
+BackEnd/npm-debug.log*
+
+# Backend generated files
+BackEnd/reports/
+
+# Flutter / Dart
+FrontEnd/.dart_tool/
+FrontEnd/.flutter-plugins
+FrontEnd/.flutter-plugins-dependencies
+FrontEnd/.packages
+FrontEnd/.pub-cache/
+FrontEnd/.pub/
+FrontEnd/build/
+FrontEnd/coverage/
+FrontEnd/NUL
+FrontEnd/analyze_output*.txt
+FrontEnd/final_*.txt
+FrontEnd/issues*.txt
+FrontEnd/new_*.txt
+FrontEnd/build_log.txt
+FrontEnd/stitch_reference.png
+FrontEnd/stitch_screens/
+FrontEnd/skills/
+
+# Android / native build outputs
+FrontEnd/android/app/debug/
+FrontEnd/android/app/profile/
+FrontEnd/android/app/release/
+FrontEnd/**/GeneratedPluginRegistrant.*
+
+# Windows build outputs
+FrontEnd/windows/flutter/ephemeral/
+
+# Misc
+*.log
+*.tmp

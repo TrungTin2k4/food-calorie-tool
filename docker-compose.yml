@@ -1,0 +1,50 @@
+name: food-calorie-stack
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: food-calorie-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: foodDB
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval \"db.adminCommand('ping').ok\" || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  backend:
+    build:
+      context: ./BackEnd
+      dockerfile: Dockerfile
+    container_name: food-calorie-backend
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      PORT: 3000
+      NODE_ENV: production
+      MONGO_URI: mongodb://mongo:27017/foodDB
+      CORS_ORIGIN: http://localhost:3000,http://127.0.0.1:3000
+      JWT_SECRET: change-this-in-docker
+      JWT_EXPIRES_IN: 15m
+      REFRESH_TOKEN_TTL_DAYS: 30
+      AUTO_SEED_MEALS: "false"
+      REPLACE_MEALS_ON_SEED: "false"
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/health >/dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+volumes:
+  mongo_data:
